@@ -1,25 +1,40 @@
-
 ---
+interface Props {
+  nombre?: string;
+}
+
+const { nombre = "Tejiendo Sueños" } = Astro.props;
+
 const menu = [
-  { nombre: "Inicio", enlace: "#inicio" },
-  { nombre: "Productos", enlace: "#productos" },
-  { nombre: "Contacto", enlace: "#contacto" }
+  { nombre: "Inicio", enlace: "#inicio", icono: "🏠" },
+  { nombre: "Productos", enlace: "#productos", icono: "🧶" },
+  { nombre: "Contacto", enlace: "#contacto", icono: "💌" }
 ];
 ---
 
-{/* Encabezado y menú de navegación de Tejiendo Sueños */}
-
 <header class="header">
-  <a href="#inicio" class="logo">
-    <span>💜🦋🧵</span>
-    <span>Tejiendo Sueños</span>
+  <a href="#inicio" class="logo" aria-label={nombre}>
+    <span class="logo-icon" aria-hidden="true">
+      🧶
+    </span>
+
+    <span class="logo-text">{nombre}</span>
+
+    <span class="logo-butterfly" aria-hidden="true">🦋</span>
   </a>
 
-  <nav>
+  <nav class="navegacion" aria-label="Navegación principal">
     {menu.map((item) => (
-      <a href={item.enlace}>{item.nombre}</a>
+      <a href={item.enlace} class="nav-link">
+        <span class="nav-icon" aria-hidden="true">
+          {item.icono}
+        </span>
+        <span>{item.nombre}</span>
+      </a>
     ))}
   </nav>
 </header>
+
+
 
 

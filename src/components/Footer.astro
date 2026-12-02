@@ -1,41 +1,59 @@
 ---
-const redesSociales = [
-  { nombre: "Instagram", enlace: "https://instagram.com/" },
-  { nombre: "Facebook", enlace: "https://facebook.com/" },
-  { nombre: "TikTok", enlace: "https://tiktok.com/" }
+interface RedSocial {
+  nombre: string;
+  enlace: string;
+  icono: string;
+}
+
+const redesSociales: RedSocial[] = [
+  { nombre: "Instagram", enlace: "https://instagram.com/", icono: "📸" },
+  { nombre: "Facebook", enlace: "https://facebook.com/", icono: "💜" },
+  { nombre: "TikTok", enlace: "https://tiktok.com/", icono: "🎵" }
 ];
 
 const anioActual = new Date().getFullYear();
 ---
 
-{/* Pie de página de Tejiendo Sueños */}
-
 <footer class="footer" id="contacto">
-  <div class="footer-contenido">
-    <div class="marca">
-      <h2>🧶 Tejiendo Sueños</h2>
+  <section class="footer-contenido">
+
+    <section class="marca">
+      <h2>
+        <span aria-hidden="true">🧶</span>
+        Tejiendo Sueños
+      </h2>
+
       <p>Cada puntada cuenta una historia ♡</p>
       <span>Creaciones hechas a mano con amor.</span>
-    </div>
+    </section>
 
-    <div class="redes">
+    <nav class="redes" aria-label="Redes sociales">
       <h3>Síguenos</h3>
 
-      <div class="enlaces-redes">
+      <ul class="enlaces-redes">
         {redesSociales.map((red) => (
-          <a href={red.enlace} target="_blank" rel="noopener noreferrer">
-                    {red.nombre === "Instagram" && "📸"}
-                    {red.nombre === "Facebook" && "💜"}
-                    {red.nombre === "TikTok" && "🎵"}
-                    {red.nombre}
-          </a>
+          <li>
+            <a
+              href={red.enlace}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={red.nombre}
+            >
+              <span class="icono-red" aria-hidden="true">
+                {red.icono}
+              </span>
+              {red.nombre}
+            </a>
+          </li>
         ))}
-      </div>
-    </div>
-  </div>
+      </ul>
+    </nav>
 
-  <div class="copyright">
+  </section>
+
+  <section class="copyright">
     <p>© {anioActual} Tejiendo Sueños. Todos los derechos reservados.</p>
-  </div>
+  </section>
 </footer>
+
 
