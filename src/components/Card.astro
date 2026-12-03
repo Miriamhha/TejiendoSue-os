@@ -1,33 +1,62 @@
 ---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  producto: CollectionEntry<"productos">;
+}
+
 const { producto } = Astro.props;
-import productos from "../data/productos.json";
+const datos = producto.data;
 ---
 
-{/* Tarjeta reutilizable para todos los productos de crochet */}
+<article class="group relative mx-auto w-full min-w-0 max-w-[280px] overflow-hidden rounded-[22px] border border-[#ead5f5] bg-white shadow-[0_6px_0_#d5b9e8,0_10px_25px_#75528d25] transition-all duration-300 hover:-translate-y-2">
 
-<article class="card">
-  <div class="imagen-producto">
-    <img
-      src={producto.imagen}
-      alt={producto.nombre}
-    />
+  <a
+    href={`/productos/${datos.id}/`}
+    class="block"
+    aria-label={`Ver detalles de ${datos.nombre}`}
+  >
+    <figure class="relative aspect-[4/5] w-full overflow-hidden">
 
-    {producto.nuevo && (
-      <span class="insignia">Nuevo ✨</span>
-    )}
-  </div>
+        <Image
+          src={datos.imagen}
+          alt={datos.nombre}
+          class="h-full w-full object-cover"
+        />
 
-  <div class="contenido">
-    <span class="categoria">{producto.categoria}</span>
+      {datos.nuevo && (
+        <figcaption class="absolute right-3 top-3 rounded-full bg-gradient-to-r from-[#75528d] to-[#9b59b6] px-4 py-2 text-xs font-bold text-white shadow-lg">
+          Nuevo ✨
+        </figcaption>
+      )}
 
-    <h3>{producto.nombre}</h3>
+    </figure>
 
-    <p>{producto.descripcion}</p>
+    <section class="p-5 text-left">
 
-    <div class="pie-card">
-      <strong>S/ {producto.precio.toFixed(2)}</strong>
-      <span>Hecho a mano ♡</span>
-    </div>
-  </div>
+      <span class="text-sm font-bold text-[#9b59b6]">
+        {datos.categoria}
+      </span>
+
+      <h3 class="my-2 text-xl font-extrabold text-[#4c1d75]">
+        {datos.nombre}
+      </h3>
+
+      <p class="text-sm leading-7 text-[#766c7d]">
+        {datos.descripcion}
+      </p>
+
+      <footer class="mt-5 flex flex-wrap items-center justify-between gap-2">
+        <strong class="text-xl font-extrabold text-[#75528d]">
+          S/ {datos.precio.toFixed(2)}
+        </strong>
+
+        <span class="text-xs font-bold text-[#9b59b6]">
+          Hecho a mano ♡
+        </span>
+      </footer>
+
+    </section>
+  </a>
 </article>
-

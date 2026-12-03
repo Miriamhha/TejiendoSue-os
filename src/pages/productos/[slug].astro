@@ -1,0 +1,80 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+
+export async function getStaticPaths() {
+  const productos = await getCollection("productos");
+
+  return productos.map((producto) => ({
+    params: {
+      slug: String(producto.data.id),
+    },
+    props: {
+      producto,
+    },
+  }));
+}
+
+const { producto } = Astro.props;
+const { Content } = await render(producto);
+const datos = producto.data;
+---
+
+<Layout title={`${datos.nombre} | Tejiendo Sueños`}>
+  <main class="min-h-screen bg-[#fffaff] px-5 py-12">
+    <article class="mx-auto grid max-w-5xl gap-10 rounded-3xl bg-white p-6 shadow-xl md:grid-cols-2 md:p-10">
+
+      <figure>
+        <Image
+          src={datos.imagen}
+          alt={datos.nombre}
+          class="w-full rounded-2xl object-contain"
+        />
+      </figure>
+
+      <section class="flex flex-col justify-center">
+        <span class="mb-3 font-semibold text-[#9562b5]">
+          {datos.categoria}
+        </span>
+
+        <h1 class="mb-4 text-3xl font-extrabold text-[#4c1d75]">
+          {datos.nombre}
+        </h1>
+
+        <p class="mb-5 leading-7 text-[#766c7d]">
+          {datos.descripcion}
+        </p>
+
+        <p class="mb-5 text-3xl font-bold text-[#8b45ad]">
+          S/ {datos.precio.toFixed(2)}
+        </p>
+
+        {datos.nuevo && (
+          <span class="mb-4 w-fit rounded-full bg-[#fce7f3] px-4 py-2 font-semibold text-[#a43c7c]">
+            ✨ Producto nuevo
+          </span>
+        )}
+
+        <p class="mb-6 text-sm text-[#766c7d]">
+          Hecho a mano con amor 💜
+        </p>
+
+        <a
+          href="/"
+          class="w-fit rounded-full bg-[#713b91] px-7 py-3 font-semibold text-white transition hover:bg-[#54236f]"
+        >
+          ← Volver al catálogo
+        </a>
+      </section>
+
+      <section class="md:col-span-2 border-t border-[#ead5f5] pt-6">
+        <h2 class="mb-3 text-xl font-bold text-[#4c1d75]">
+          Sobre este producto
+        </h2>
+        <Content />
+      </section>
+
+    </article>
+  </main>
+</Layout>

@@ -12,27 +12,53 @@ const menu = [
 ];
 ---
 
-<header class="header">
-  <a href="#inicio" class="logo" aria-label={nombre}>
-    <span class="logo-icon" aria-hidden="true">
+<header class="sticky top-0 z-50 flex flex-col items-center justify-between gap-4 border-b-2 border-[#b99bd5] bg-gradient-to-r from-[#4c1d75] via-[#75528d] to-[#4c1d75] px-5 py-4 shadow-lg shadow-purple-950/30 md:flex-row md:px-[7%]">
+
+  <a
+    href="#inicio"
+    class="group flex items-center gap-2 no-underline"
+    aria-label={nombre}
+  >
+    <span
+      class="inline-block text-4xl drop-shadow-[3px_6px_3px_#2e1048] transition-transform duration-300 group-hover:rotate-[-15deg] group-hover:scale-125"
+      aria-hidden="true"
+    >
       🧶
     </span>
 
-    <span class="logo-text">{nombre}</span>
+    <span class="text-xl font-black tracking-wide text-white drop-shadow-md sm:text-2xl">
+      {nombre}
+    </span>
 
-    <span class="logo-butterfly" aria-hidden="true">🦋</span>
+    <span
+      class="text-2xl drop-shadow-[2px_5px_3px_#2e1048] transition-transform duration-300 group-hover:-translate-y-2 group-hover:rotate-12"
+      aria-hidden="true"
+    >
+      🦋
+    </span>
   </a>
 
-  <nav class="navegacion" aria-label="Navegación principal">
+  <nav
+    class="flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+    aria-label="Navegación principal"
+  >
     {menu.map((item) => (
-      <a href={item.enlace} class="nav-link">
-        <span class="nav-icon" aria-hidden="true">
+      <a
+        href={item.enlace}
+        class="group flex items-center gap-2 rounded-full bg-white px-3 py-2 font-bold text-[#4c1d75] shadow-[0_4px_0_#d5b9e8] transition-all duration-300 hover:-translate-y-1 hover:bg-gradient-to-r hover:from-[#9b59b6] hover:to-[#75528d] hover:text-white hover:shadow-[0_7px_15px_#2e104866] sm:px-4"
+      >
+        <span
+          class="text-lg drop-shadow-[2px_3px_2px_#75528d80] transition-transform duration-300 group-hover:scale-125"
+          aria-hidden="true"
+        >
           {item.icono}
         </span>
+
         <span>{item.nombre}</span>
       </a>
     ))}
   </nav>
+
 </header>
 
 

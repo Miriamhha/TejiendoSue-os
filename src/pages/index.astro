@@ -1,26 +1,49 @@
 ---
-import '../styles/global.css';
 import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro"
-import Hero from "../components/Hero.astro"
-import Card from "../components/Card.astro"
-import Footer from "../components/Footer.astro"
-import productos from "../data/productos.json";
-const productosDisponibles = productos.filter(
-  (producto) => producto.disponible === true
+import Hero from "../components/Hero.astro";
+import Card from "../components/Card.astro";
+import { getCollection } from "astro:content";
+
+// Obtener todos los productos de la colección
+const todosLosProductos = await getCollection("productos");
+console.log("IMAGEN DEL PRODUCTO:", todosLosProductos[0].data.imagen);
+// Mostrar solamente los productos disponibles
+const productosDisponibles = todosLosProductos.filter(
+  (producto) => producto.data.disponible === true
 );
 ---
 
 <Layout>
-	<Hero />
-<section id="productos">
-  <h2>🌷 Nuestros productos 🧸</h2>
+  <Hero />
 
-  <div class="contenedor-cards">
-    {productosDisponibles.map((producto) => (
-      <Card producto={producto} />
-    ))}
-  </div>
-</section>
+  <main>
+    <section
+      id="productos"
+      class="bg-gradient-to-b from-white to-[#f8e8ff] px-[5%] py-16 text-center sm:px-[7%] lg:px-[8%]"
+    >
+      <h2 class="mb-3 text-3xl font-extrabold text-[#4c1d75] sm:text-4xl">
+        🌷 Nuestros productos 🧸
+      </h2>
 
+      <p class="mx-auto mb-10 max-w-2xl text-base leading-7 text-[#766c7d]">
+        Descubre nuestras creaciones tejidas a mano con mucho cariño.
+        Cada pieza es única y especial para ti.
+      </p>
+
+      <section
+        class="mx-auto grid w-full max-w-5xl grid-cols-1 justify-items-center gap-6 px-2 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3"
+        aria-label="Catálogo de productos"
+      >
+        {productosDisponibles.map((producto) => (
+          <Card producto={producto} />
+        ))}
+      </section>
+
+      {productosDisponibles.length === 0 && (
+        <p class="py-10 text-lg text-[#75528d]">
+          Próximamente tendremos nuevos productos. 💜
+        </p>
+      )}
+    </section>
+  </main>
 </Layout>

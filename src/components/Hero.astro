@@ -1,33 +1,56 @@
-
 ---
-{/* Sección principal de presentación de Tejiendo Sueños */}
+import { Image } from "astro:assets";
+import heroImagen from "../assets/imagenes/hero-crochet.jpg";
 ---
 
-<section class="hero" id="inicio">
-  <div class="contenido">
-    <span class="etiqueta">🎀 HECHO A MANO CON AMOR 💜</span>
+<section
+  class="flex flex-col items-center justify-between gap-10 overflow-hidden bg-gradient-to-br from-[#e9d5ff] via-[#f8e8ff] to-white px-[6%] py-14 text-center md:flex-row md:px-[8%] md:py-20 md:text-left"
+  id="inicio"
+>
+  <article class="w-full max-w-xl flex-1">
 
-    <h1>
+    <span class="mb-5 inline-block rounded-full border border-[#d5b9e8] bg-white/80 px-5 py-2 text-xs font-extrabold tracking-[2px] text-[#9b59b6] shadow-md sm:text-sm">
+      🎀 HECHO A MANO CON AMOR 💜
+    </span>
+
+    <h1 class="mb-6 text-4xl font-black leading-tight text-[#4c1d75] sm:text-5xl lg:text-[52px]">
       Cada puntada cuenta
-      <span>una historia</span>
+
+      <span class="block bg-gradient-to-r from-[#75528d] via-[#9b59b6] to-[#b99bd5] bg-clip-text text-transparent">
+        una historia
+      </span>
     </h1>
 
-    <p>
+    <p class="mb-7 text-base leading-8 text-[#66556f] sm:text-lg">
       Descubre un mundo lleno de ternura, creatividad y color.
       Creamos amigurumis, flores y accesorios tejidos a crochet
       especialmente para ti.
     </p>
 
-    <a href="#productos" class="boton">
+    <a
+      href="#productos"
+      class="inline-block rounded-full bg-gradient-to-r from-[#75528d] via-[#9b59b6] to-[#b99bd5] px-7 py-4 font-bold text-white no-underline shadow-[0_6px_0_#4c1d75,0_10px_20px_#75528d55] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_0_#4c1d75,0_15px_25px_#75528d66] active:translate-y-1"
+    >
       Descubrir productos 🌸
     </a>
-  </div>
 
-  <div class="decoracion">
-    <img
-      src="/imagenes/hero-crochet.jfif"
+  </article>
+
+  <figure class="w-full max-w-lg flex-1">
+    <Image
+      src={heroImagen}
       alt="Osito amigurumi y flores tejidos a crochet en tonos lavanda"
+      class="h-[280px] w-full rounded-[30px] border-[7px] border-white object-cover shadow-[0_12px_0_#b99bd5,0_20px_35px_#75528d55] transition-transform duration-500 hover:rotate-2 hover:scale-[1.03] sm:h-[350px] md:h-[380px]"
+      loading="eager"
+      fetchpriority="high"
+      width="500"
+      height="380"
     />
-  </div>
+    <figcaption class="sr-only">
+      Creaciones artesanales de Tejiendo Sueños.
+    </figcaption>
+  </figure>
+
 </section>
+
 

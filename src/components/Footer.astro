@@ -1,3 +1,4 @@
+
 ---
 interface RedSocial {
   nombre: string;
@@ -14,23 +15,35 @@ const redesSociales: RedSocial[] = [
 const anioActual = new Date().getFullYear();
 ---
 
-<footer class="footer" id="contacto">
-  <section class="footer-contenido">
+<footer
+  class="bg-gradient-to-r from-[#4c1d75] via-[#75528d] to-[#4c1d75] px-[8%] pb-5 pt-12 text-white"
+  id="contacto"
+>
+  <section class="flex flex-col justify-between gap-10 border-b border-white/30 pb-8 md:flex-row">
 
-    <section class="marca">
-      <h2>
-        <span aria-hidden="true">🧶</span>
+    <section class="text-center md:text-left">
+      <h2 class="mb-3 text-2xl font-extrabold text-white drop-shadow-md">
+        <span class="mr-2 inline-block text-3xl drop-shadow-[2px_4px_3px_#2e1048] transition-transform duration-300 hover:rotate-[-12deg] hover:scale-125" aria-hidden="true">
+          🧶
+        </span>
         Tejiendo Sueños
       </h2>
 
-      <p>Cada puntada cuenta una historia ♡</p>
-      <span>Creaciones hechas a mano con amor.</span>
+      <p class="mb-2 italic text-[#f1eaf8]">
+        Cada puntada cuenta una historia ♡
+      </p>
+
+      <p class="text-sm text-[#e4d7ef]">
+        Creaciones hechas a mano con amor.
+      </p>
     </section>
 
-    <nav class="redes" aria-label="Redes sociales">
-      <h3>Síguenos</h3>
+    <nav class="text-center md:text-left" aria-label="Redes sociales">
+      <h3 class="mb-4 text-lg font-bold text-white">
+        Síguenos 💜
+      </h3>
 
-      <ul class="enlaces-redes">
+      <ul class="flex flex-wrap justify-center gap-5 md:justify-start">
         {redesSociales.map((red) => (
           <li>
             <a
@@ -38,11 +51,16 @@ const anioActual = new Date().getFullYear();
               target="_blank"
               rel="noopener noreferrer"
               aria-label={red.nombre}
+              class="group inline-flex items-center gap-2 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:text-[#f5c451]"
             >
-              <span class="icono-red" aria-hidden="true">
+              <span
+                class="inline-block text-2xl drop-shadow-[2px_3px_3px_#2e1048] transition-transform duration-300 group-hover:rotate-[-10deg] group-hover:scale-125"
+                aria-hidden="true"
+              >
                 {red.icono}
               </span>
-              {red.nombre}
+
+              <span>{red.nombre}</span>
             </a>
           </li>
         ))}
@@ -51,9 +69,9 @@ const anioActual = new Date().getFullYear();
 
   </section>
 
-  <section class="copyright">
-    <p>© {anioActual} Tejiendo Sueños. Todos los derechos reservados.</p>
+  <section class="pt-5 text-center text-xs text-[#e4d7ef]">
+    <p>
+      © {anioActual} Tejiendo Sueños. Todos los derechos reservados.
+    </p>
   </section>
 </footer>
-
-
