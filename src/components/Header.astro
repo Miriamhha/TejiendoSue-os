@@ -6,9 +6,21 @@ interface Props {
 const { nombre = "Tejiendo Sueños" } = Astro.props;
 
 const menu = [
-  { nombre: "Inicio", enlace: "#inicio", icono: "🏠" },
-  { nombre: "Productos", enlace: "#productos", icono: "🧶" },
-  { nombre: "Contacto", enlace: "#contacto", icono: "💌" }
+  {
+    nombre: "Inicio",
+    enlace: "/",
+    icono: "🏠",
+  },
+  {
+    nombre: "Productos",
+    enlace: "/productos/page/1/",
+    icono: "🧶",
+  },
+  {
+    nombre: "Contacto",
+    enlace: "/contacto/",
+    icono: "💌",
+  },
 ];
 ---
 

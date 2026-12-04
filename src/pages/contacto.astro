@@ -1,0 +1,126 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { actions } from "astro:actions";
+---
+
+<Layout title="Contacto | Tejiendo Sueños">
+  <main class="bg-[#faf7fc] px-5 py-10">
+    <section class="mx-auto max-w-xl">
+
+      <header class="mb-10 text-center">
+        <h1 class="mb-4 text-4xl font-bold text-[#4c1d75]">
+          Contáctanos
+        </h1>
+
+        <p class="text-lg text-[#75528d]">
+          ¿Tienes alguna consulta o deseas realizar un pedido?
+          Escríbenos, estaremos felices de atenderte.
+        </p>
+      </header>
+
+      <form
+        id="formulario-contacto"
+        class="rounded-3xl bg-white p-6 shadow-lg md:p-8"
+      >
+        <label for="nombre" class="mb-2 block font-semibold text-[#4c1d75]">
+          Nombre completo
+        </label>
+
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          required
+          minlength="3"
+          placeholder="Escribe tu nombre"
+          class="mb-6 w-full rounded-xl border border-[#d5b9e8] px-4 py-3 outline-none focus:ring-2 focus:ring-[#a855f7]"
+        />
+
+        <label for="email" class="mb-2 block font-semibold text-[#4c1d75]">
+          Correo electrónico
+        </label>
+
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          placeholder="ejemplo@correo.com"
+          class="mb-6 w-full rounded-xl border border-[#d5b9e8] px-4 py-3 outline-none focus:ring-2 focus:ring-[#a855f7]"
+        />
+
+        <label for="mensaje" class="mb-2 block font-semibold text-[#4c1d75]">
+          Tu mensaje
+        </label>
+
+        <textarea
+          id="mensaje"
+          name="mensaje"
+          required
+          minlength="10"
+          rows="5"
+          placeholder="Cuéntanos qué necesitas..."
+          class="mb-6 w-full resize-y rounded-xl border border-[#d5b9e8] px-4 py-3 outline-none focus:ring-2 focus:ring-[#a855f7]"
+        ></textarea>
+
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-[#75528d] px-6 py-3 font-bold text-white transition hover:bg-[#4c1d75]"
+        >
+          Enviar mensaje
+        </button>
+
+        <p
+          id="respuesta"
+          class="mt-5 text-center font-semibold"
+          aria-live="polite"
+        ></p>
+      </form>
+
+    </section>
+  </main>
+</Layout>
+
+<script>
+  import { actions } from 'astro:actions';
+
+  const formulario = document.querySelector<HTMLFormElement>(
+    '#formulario-contacto'
+  );
+
+  const respuesta = document.querySelector<HTMLParagraphElement>(
+    '#respuesta'
+  );
+
+  formulario?.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    if (!formulario || !respuesta) return;
+
+    const boton = formulario.querySelector<HTMLButtonElement>(
+      'button[type="submit"]'
+    );
+
+    if (!boton) return;
+
+    boton.disabled = true;
+    boton.textContent = 'Enviando...';
+    respuesta.textContent = '';
+
+    const datos = new FormData(formulario);
+
+    const { data, error } = await actions.contacto(datos);
+
+    if (error) {
+      respuesta.textContent = error.message;
+      respuesta.className = 'mt-5 text-center font-semibold text-red-600';
+    } else {
+      respuesta.textContent = data.mensaje;
+      respuesta.className = 'mt-5 text-center font-semibold text-green-700';
+      formulario.reset();
+    }
+
+    boton.disabled = false;
+    boton.textContent = 'Enviar mensaje';
+  });
+</script>
