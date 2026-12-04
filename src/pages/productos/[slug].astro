@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { Image } from "astro:assets";
+import Cantidad from "../../components/islas/Cantidad";
 
 export async function getStaticPaths() {
   const productos = await getCollection("productos");
@@ -59,7 +60,7 @@ const datos = producto.data;
         <p class="mb-6 text-sm text-[#766c7d]">
           Hecho a mano con amor 💜
         </p>
-
+            <Cantidad client:load />
         <a
           href="/"
           class="w-fit rounded-full bg-[#713b91] px-7 py-3 font-semibold text-white transition hover:bg-[#54236f]"

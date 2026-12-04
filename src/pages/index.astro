@@ -3,10 +3,11 @@ import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import Card from "../components/Card.astro";
 import { getCollection } from "astro:content";
+import Cantidad from "../components/islas/Cantidad.jsx";
 
 // Obtener todos los productos de la colección
 const todosLosProductos = await getCollection("productos");
-console.log("IMAGEN DEL PRODUCTO:", todosLosProductos[0].data.imagen);
+
 // Mostrar solamente los productos disponibles
 const productosDisponibles = todosLosProductos.filter(
   (producto) => producto.data.disponible === true
@@ -19,12 +20,12 @@ const productosDisponibles = todosLosProductos.filter(
   <main>
     <section
       id="productos"
-      class="bg-gradient-to-b from-white to-[#f8e8ff] px-[5%] py-16 text-center sm:px-[7%] lg:px-[8%]"
+      class="bg-linear-to-b from-white to-[#f8e8ff] px-[5%] py-16 text-center sm:px-[7%] lg:px-[8%]"
     >
       <h2 class="mb-3 text-3xl font-extrabold text-[#4c1d75] sm:text-4xl">
         🌷 Nuestros productos 🧸
       </h2>
-
+      
       <p class="mx-auto mb-10 max-w-2xl text-base leading-7 text-[#766c7d]">
         Descubre nuestras creaciones tejidas a mano con mucho cariño.
         Cada pieza es única y especial para ti.

@@ -2,22 +2,24 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
+
 interface Props {
   producto: CollectionEntry<"productos">;
 }
 
 const { producto } = Astro.props;
 const datos = producto.data;
+
 ---
 
-<article class="group relative mx-auto w-full min-w-0 max-w-[280px] overflow-hidden rounded-[22px] border border-[#ead5f5] bg-white shadow-[0_6px_0_#d5b9e8,0_10px_25px_#75528d25] transition-all duration-300 hover:-translate-y-2">
+<article class="group relative mx-auto w-full min-w-0 max-w-70 overflow-hidden rounded-[22px] border border-[#ead5f5] bg-white shadow-[0_6px_0_#d5b9e8,0_10px_25px_#75528d25] transition-all duration-300 hover:-translate-y-2">
 
   <a
     href={`/productos/${datos.id}/`}
     class="block"
     aria-label={`Ver detalles de ${datos.nombre}`}
   >
-    <figure class="relative aspect-[4/5] w-full overflow-hidden">
+    <figure class="relative aspect-4/5 w-full overflow-hidden">
 
         <Image
           src={datos.imagen}
@@ -26,11 +28,11 @@ const datos = producto.data;
         />
 
       {datos.nuevo && (
-        <figcaption class="absolute right-3 top-3 rounded-full bg-gradient-to-r from-[#75528d] to-[#9b59b6] px-4 py-2 text-xs font-bold text-white shadow-lg">
+        <figcaption class="absolute right-3 top-3 rounded-full bg-linear-to-r from-[#75528d] to-[#9b59b6] px-4 py-2 text-xs font-bold text-white shadow-lg">
           Nuevo ✨
         </figcaption>
       )}
-
+    
     </figure>
 
     <section class="p-5 text-left">
@@ -46,7 +48,7 @@ const datos = producto.data;
       <p class="text-sm leading-7 text-[#766c7d]">
         {datos.descripcion}
       </p>
-
+      
       <footer class="mt-5 flex flex-wrap items-center justify-between gap-2">
         <strong class="text-xl font-extrabold text-[#75528d]">
           S/ {datos.precio.toFixed(2)}

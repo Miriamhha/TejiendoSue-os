@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../../layouts/Layout.astro";
+import Card from "../../../components/Card.astro";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const productos = await getCollection("productos", ({ data }) => {
+    return data.disponible === true;
+  });
+
+  return paginate(productos, {
+    pageSize: 4,
+  });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<Layout>
+  <main class="mx-auto max-w-7xl px-6 py-12">
+    <h1 class="mb-8 text-center text-3xl font-extrabold text-[#4c1d75]">
+      Nuestros productos
+    </h1>
+
+    <section class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {page.data.map((producto) => (
+        <Card producto={producto} />
+      ))}
+    </section>
+
+    <nav class="mt-12 flex items-center justify-center gap-4" aria-label="Paginación">
+      {page.url.prev && (
+        <a href={page.url.prev} class="rounded-lg bg-[#75528d] px-4 py-2 text-white">
+          Anterior
+        </a>
+      )}
+
+      <span class="font-semibold text-[#4c1d75]">
+        Página {page.currentPage} de {page.lastPage}
+      </span>
+
+      {page.url.next && (
+        <a href={page.url.next} class="rounded-lg bg-[#75528d] px-4 py-2 text-white">
+          Siguiente
+        </a>
+      )}
+    </nav>
+  </main>
+</Layout>
