@@ -6,8 +6,8 @@ interface RedSocial {
 }
 
 const redesSociales: RedSocial[] = [
-  { nombre: "Instagram", enlace: "https://www.instagram.com/tejiendosuenos1925/", icono: "📸" },
-  { nombre: "Facebook", enlace: "https://web.facebook.com/profile.php?id=61596969221369", icono: "💜" },
+  { nombre: "Instagram", enlace: "https://www.instagram.com/tejiendosuenos1925/", icono: "/iconos/instagram.png" },
+  { nombre: "Facebook", enlace: "https://web.facebook.com/profile.php?id=61596969221369", icono: "/iconos/facebook.png" },
   { nombre: "TikTok", enlace: "https://tiktok.com/@tejiendossueos4?_r=1&_t=ZS-9Bx1RSp5DT4", icono: "🎵" }
 ];
 
@@ -56,7 +56,8 @@ const anioActual = new Date().getFullYear();
                 class="inline-block text-2xl drop-shadow-[2px_3px_3px_#2e1048] transition-transform duration-300 group-hover:rotate-[-10deg] group-hover:scale-125"
                 aria-hidden="true"
               >
-                {red.icono}
+                {red.icono.startsWith("/")? <img src={red.icono} alt={red.nombre} class="w-6 h-6 object-contain" />
+                : <span>{red.icono}</span>}
               </span>
 
               <span>{red.nombre}</span>

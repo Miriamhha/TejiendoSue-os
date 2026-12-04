@@ -14,7 +14,7 @@ const menu = [
   {
     nombre: "Productos",
     enlace: "/productos/page/1/",
-    icono: "🧶",
+    icono: "/iconos/productos.png",
   },
   {
     nombre: "Contacto",
@@ -35,7 +35,11 @@ const menu = [
       class="inline-block text-4xl drop-shadow-[3px_6px_3px_#2e1048] transition-transform duration-300 group-hover:rotate-[-15deg] group-hover:scale-125"
       aria-hidden="true"
     >
-      🧶
+      <img
+      src="/iconos/productos.png"
+      alt="Logo Tejiendo Sueños"
+      class="w-16 h-16 object-contain"
+    />
     </span>
 
     <span class="text-xl font-black tracking-wide text-white drop-shadow-md sm:text-2xl">
@@ -63,7 +67,8 @@ const menu = [
           class="text-lg drop-shadow-[2px_3px_2px_#75528d80] transition-transform duration-300 group-hover:scale-125"
           aria-hidden="true"
         >
-          {item.icono}
+          {item.icono.startsWith("/")? <img src={item.icono} alt={item.nombre} class="w-6 h-6 object-contain" />
+          : <span>{item.icono}</span>}
         </span>
 
         <span>{item.nombre}</span>
