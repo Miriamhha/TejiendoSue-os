@@ -4,7 +4,7 @@ nombre: "Llavero Pollito con gorro de Osito"
 categoria: "Accesorios"
 descripcion: "Pequeño pollito con gorrito de Oso de 5cm, ideal para regalar."
 precio: 10
-imagen: "../../assets/imagenes/polloOsito.png"
+imagen: "../../assets/imagenes/PolloOsito.png"
 disponible: true
 nuevo: true
 ---
