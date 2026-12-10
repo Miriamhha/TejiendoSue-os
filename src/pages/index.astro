@@ -5,8 +5,13 @@ import Card from "../components/Card.astro";
 import { getCollection } from "astro:content";
 
 
-// Obtener todos los productos de la colección
+// Obtenemos todos los productos de la colección
 const todosLosProductos = await getCollection("productos");
+
+//Mostrar primero los productos nuevos
+  todosLosProductos.sort((a, b) =>
+    Number(b.data.nuevo) - Number(a.data.nuevo)
+  );
 
 // Mostrar solamente los productos disponibles
 const productosDisponibles = todosLosProductos.filter(

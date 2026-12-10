@@ -5,7 +5,7 @@ categoria: "Accesorios"
 descripcion: "Bolso artesanal tejido con hilo de algodón."
 precio: 60
 imagen: "../../assets/imagenes/Cartera.jpg"
-disponible: true
+disponible: false
 nuevo: false
 ---
 

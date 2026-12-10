@@ -4,10 +4,29 @@ import Layout from "../../../layouts/Layout.astro";
 import Card from "../../../components/Card.astro";
 import type { GetStaticPaths } from "astro";
 
+// Obtener todos los productos disponibles
+const todosLosProductos = await getCollection("productos", ({ data }) => {
+  return data.disponible === true;
+});
+
+// Ordenar: productos nuevos primero
+todosLosProductos.sort((a, b) =>
+  Number(b.data.nuevo) - Number(a.data.nuevo)
+);
+
+// Obtener las categorías automáticamente
+const categorias = [
+  ...new Set(todosLosProductos.map((p) => p.data.categoria))
+];
+
 export const getStaticPaths = (async ({ paginate }) => {
   const productos = await getCollection("productos", ({ data }) => {
     return data.disponible === true;
   });
+
+  productos.sort((a, b) =>
+    Number(b.data.nuevo) - Number(a.data.nuevo)
+  );
 
   return paginate(productos, {
     pageSize: 4,
@@ -18,33 +37,104 @@ const { page } = Astro.props;
 ---
 
 <Layout>
-  <main class="mx-auto max-w-7xl px-6 py-12">
+  <main
+    class="mx-auto max-w-7xl px-6 py-12"
+    data-initial-page={page.currentPage}
+  >
     <h1 class="mb-8 text-center text-3xl font-extrabold text-[#4c1d75]">
       Nuestros productos
     </h1>
 
-    <section class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      {page.data.map((producto) => (
-        <Card producto={producto} />
+    <!-- Buscador -->
+    <div class="mx-auto mb-6 max-w-xl">
+      <input
+        type="search"
+        id="buscador"
+        placeholder="Buscar un producto..."
+        aria-label="Buscar productos"
+        class="w-full rounded-xl border border-[#b99bd5] px-4 py-3 outline-none focus:ring-2 focus:ring-[#75528d]"
+      />
+    </div>
+
+    <!-- Filtros -->
+    <section class="mb-8 flex flex-wrap justify-center gap-3" aria-label="Filtros de productos">
+
+      <button
+        type="button"
+        data-category="todos"
+        aria-pressed="true"
+        class="rounded-full bg-[#75528d] px-5 py-2 font-semibold text-white"
+      >
+        Todos
+      </button>
+
+      {categorias.map((categoria) => (
+        <button
+          type="button"
+          data-category={categoria}
+          aria-pressed="false"
+          class="rounded-full border border-[#75528d] px-5 py-2 font-semibold text-[#4c1d75] hover:bg-[#75528d] hover:text-white"
+        >
+          {categoria}
+        </button>
+      ))}
+
+    </section>
+
+    <!-- Productos -->
+    <section
+      id="lista-productos"
+      class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4"
+      aria-label="Catálogo de productos"
+    >
+      {todosLosProductos.map((producto) => (
+        <article
+          data-producto
+          data-nombre={producto.data.nombre}
+          data-categoria={producto.data.categoria}
+          data-nuevo={String(producto.data.nuevo)}
+        >
+          <Card producto={producto} />
+        </article>
       ))}
     </section>
 
-    <nav class="mt-12 flex items-center justify-center gap-4" aria-label="Paginación">
-      {page.url.prev && (
-        <a href={page.url.prev} class="rounded-lg bg-[#75528d] px-4 py-2 text-white">
-          Anterior
-        </a>
-      )}
+    <p
+      id="sin-resultados"
+      class="hidden py-10 text-center font-semibold text-[#75528d]"
+    >
+      No se encontraron productos.
+    </p>
 
-      <span class="font-semibold text-[#4c1d75]">
-        Página {page.currentPage} de {page.lastPage}
+    <!-- Paginación -->
+    <nav
+      class="mt-12 flex items-center justify-center gap-5"
+      aria-label="Paginación"
+    >
+      <button
+        id="anterior"
+        type="button"
+        class="rounded-lg bg-[#75528d] px-4 py-2 text-white disabled:opacity-40"
+      >
+        Anterior
+      </button>
+
+      <span id="numero-pagina" class="font-semibold text-[#4c1d75]">
+        Página 1
       </span>
 
-      {page.url.next && (
-        <a href={page.url.next} class="rounded-lg bg-[#75528d] px-4 py-2 text-white">
-          Siguiente
-        </a>
-      )}
+      <button
+        id="siguiente"
+        type="button"
+        class="rounded-lg bg-[#75528d] px-4 py-2 text-white disabled:opacity-40"
+      >
+        Siguiente
+      </button>
     </nav>
   </main>
 </Layout>
+<script>
+   import "../../../scripts/busqueda";
+</script>
+
+

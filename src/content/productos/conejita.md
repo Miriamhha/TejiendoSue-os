@@ -5,7 +5,7 @@ categoria: "Amigurumis"
 descripcion: "Linda conejita con vestido tejido a crochet."
 precio: 50
 imagen: "../../assets/imagenes/conejita.jpg"
-disponible: true
+disponible: false
 nuevo: false
 ---
 
