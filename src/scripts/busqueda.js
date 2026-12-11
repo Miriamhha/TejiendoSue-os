@@ -4,7 +4,6 @@ const productos = Array.from(
 
 const buscador = document.querySelector("#buscador");
 const botonesCategoria = document.querySelectorAll("[data-category]");
-const botonNuevos = document.querySelector("#filtro-nuevos");
 const anterior = document.querySelector("#anterior");
 const siguiente = document.querySelector("#siguiente");
 const numeroPagina = document.querySelector("#numero-pagina");

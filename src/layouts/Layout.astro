@@ -14,6 +14,7 @@ const {
   title = "Tejiendo Sueños | Crochet artesanal",
   description = "Descubre nuestras creaciones artesanales de crochet, hechas a mano con amor."
 } = Astro.props;
+const url = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
 ---
 <!doctype html>
 <html lang="es">
@@ -22,6 +23,16 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <!-- Seo -->
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={url} />
+    <!-- Redes Sociales -->
+      <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Tejiendo Sueños" />
     
     <title>{title}</title>
      <ClientRouter />
